@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Nyxara - 灵魂星球探测仪 (手机端)</title>
+    <link rel="stylesheet" href="mobile.css">
+</head>
+<body>
+    <!-- 背景星空效果 -->
+    <div class="stars"></div>
+    <div class="nebula"></div>
+    
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <span class="brand-name">Nyxara</span>
+            </div>
+            <div class="mobile-menu-button" onclick="toggleMenu()">
+                <div class="menu-icon"></div>
+            </div>
+        </div>
+        <div class="mobile-menu" id="mobileMenu">
+            <ul class="nav-links">
+                <li><a href="#home" onclick="toggleMenu()">首页</a></li>
+                <li><a href="#test" onclick="toggleMenu()">测试卷</a></li>
+                <li><a href="#about" onclick="toggleMenu()">关于</a></li>
+                <li><a href="index.html" onclick="toggleMenu()">电脑端</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <!-- 英雄区域 -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">灵魂星球探测仪</h1>
+            <p class="hero-subtitle">在宇宙中定位你的共生行星</p>
+            <button class="cta-button" onclick="scrollToTest()">开始星际探索</button>
+        </div>
+        <div class="hero-visual">
+            <div class="planet large-planet"></div>
+            <div class="planet small-planet"></div>
+            <div class="asteroid"></div>
+        </div>
+    </section>
+    
+    <!-- 测试卷区域 -->
+    <section id="test" class="test-section">
+        <div class="container">
+            <h2 class="section-title">灵魂星球探测测试</h2>
+            <p class="test-intro">本测试包含45道题目，分为四个维度，帮助你找到最适合的共生行星。</p>
+            
+            <!-- 第一部分：轨道参数层 -->
+            <div class="test-part">
+                <h3 class="part-title">第一部分：轨道参数层</h3>
+                
+                <!-- Q1 -->
+                <div class="question">
+                    <div class="question-number">Q1</div>
+                    <div class="question-content">
+                        <h4>居住兼容性：你理想的共同生活距离是？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q1" value="A"> A. 同城同区日常通勤可及</label>
+                            <label><input type="radio" name="q1" value="B"> B. 同城不同区周末相聚</label>
+                            <label><input type="radio" name="q1" value="C"> C. 可接受国内异地每月见面</label>
+                            <label><input type="radio" name="q1" value="D"> D. 距离不重要灵魂相通即可</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q2 -->
+                <div class="question">
+                    <div class="question-number">Q2</div>
+                    <div class="question-content">
+                        <h4>作息兼容：请为以下作息偏好的重要性打分：</h4>
+                        <div class="slider-group">
+                            <div class="slider-item">
+                                <label>早睡早起22点睡6点起</label>
+                                <input type="range" min="0" max="100" value="50" class="slider">
+                                <span class="slider-value">50</span>
+                            </div>
+                            <div class="slider-item">
+                                <label>夜猫作息2点睡10点起</label>
+                                <input type="range" min="0" max="100" value="50" class="slider">
+                                <span class="slider-value">50</span>
+                            </div>
+                            <div class="slider-item">
+                                <label>规律但弹性</label>
+                                <input type="range" min="0" max="100" value="50" class="slider">
+                                <span class="slider-value">50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q3 -->
+                <div class="question">
+                    <div class="question-number">Q3</div>
+                    <div class="question-content">
+                        <h4>经济透明度：关于金钱你的底线是？（最多选3项）</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="q3" value="A" class="multi-select" data-max="3"> □ 收入必须透明公开</label>
+                            <label><input type="checkbox" name="q3" value="B" class="multi-select" data-max="3"> □ 可大致了解不必精确</label>
+                            <label><input type="checkbox" name="q3" value="C" class="multi-select" data-max="3"> □ 各自经济独立</label>
+                            <label><input type="checkbox" name="q3" value="D" class="multi-select" data-max="3"> □ 必须建立共同账户</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q4 -->
+                <div class="question">
+                    <div class="question-number">Q4</div>
+                    <div class="question-content">
+                        <h4>职业兼容：请按重要性排序：</h4>
+                        <div class="sortable-list" id="q4-list">
+                            <div class="sortable-item" draggable="true">职业稳定性</div>
+                            <div class="sortable-item" draggable="true">收入水平</div>
+                            <div class="sortable-item" draggable="true">工作生活平衡</div>
+                            <div class="sortable-item" draggable="true">职业热情</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q5 -->
+                <div class="question">
+                    <div class="question-number">Q5</div>
+                    <div class="question-content">
+                        <h4>家庭责任容忍度：对方需要承担父母的养老责任你的接受度是？</h4>
+                        <div class="rating-scale">
+                            <input type="range" min="1" max="10" value="5" class="rating-slider">
+                            <div class="rating-labels">
+                                <span>1分</span>
+                                <span>10分</span>
+                            </div>
+                            <span class="rating-value">5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q6 -->
+                <div class="question">
+                    <div class="question-number">Q6</div>
+                    <div class="question-content">
+                        <h4>生育时间：关于生育的时间规划？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q6" value="A"> A. 2年内必须完成</label>
+                            <label><input type="radio" name="q6" value="B"> B. 3-5年内计划</label>
+                            <label><input type="radio" name="q6" value="C"> C. 顺其自然</label>
+                            <label><input type="radio" name="q6" value="D"> D. 丁克/不确定</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q7 -->
+                <div class="question">
+                    <div class="question-number">Q7</div>
+                    <div class="question-content">
+                        <h4>消费分级：在纪念日你希望如何庆祝？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q7" value="A"> A. 奢侈餐厅+贵重礼物</label>
+                            <label><input type="radio" name="q7" value="B"> B. 特色体验+用心礼物</label>
+                            <label><input type="radio" name="q7" value="C"> C. 亲手做饭+手作礼物</label>
+                            <label><input type="radio" name="q7" value="D"> D. 简单度过不必特殊</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q8 -->
+                <div class="question">
+                    <div class="question-number">Q8</div>
+                    <div class="question-content">
+                        <h4>职业发展观：伴侣的工作状态你更倾向？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q8" value="A"> A. 事业优先可接受忙碌</label>
+                            <label><input type="radio" name="q8" value="B"> B. 工作生活平衡</label>
+                            <label><input type="radio" name="q8" value="C"> C. 家庭优先工作稳定即可</label>
+                            <label><input type="radio" name="q8" value="D"> D. 追求自由职业/创业</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q9 -->
+                <div class="question">
+                    <div class="question-number">Q9</div>
+                    <div class="question-content">
+                        <h4>居住风格：理想的居住环境？（最多选2项）</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="q9" value="A" class="multi-select" data-max="2"> □ 市中心公寓便利热闹</label>
+                            <label><input type="checkbox" name="q9" value="B" class="multi-select" data-max="2"> □ 郊区房子安静宽敞</label>
+                            <label><input type="checkbox" name="q9" value="C" class="multi-select" data-max="2"> □ 乡村小院贴近自然</label>
+                            <label><input type="checkbox" name="q9" value="D" class="multi-select" data-max="2"> □ 旅居各地不固定</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q10 -->
+                <div class="question">
+                    <div class="question-number">Q10</div>
+                    <div class="question-content">
+                        <h4>未来城市：未来5年你更希望在？</h4>
+                        <div class="sortable-list" id="q10-list">
+                            <div class="sortable-item" draggable="true">一线城市北上深</div>
+                            <div class="sortable-item" draggable="true">新一线/省会</div>
+                            <div class="sortable-item" draggable="true">家乡城市</div>
+                            <div class="sortable-item" draggable="true">海外</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第二部分：地质摩擦层 -->
+            <div class="test-part">
+                <h3 class="part-title">第二部分：地质摩擦层</h3>
+                
+                <!-- Q11 -->
+                <div class="question">
+                    <div class="question-number">Q11</div>
+                    <div class="question-content">
+                        <h4>卫生标准：你的居住整洁度是？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q11" value="A"> A. 军事级每物有定位</label>
+                            <label><input type="radio" name="q11" value="B"> B. 整洁型表面整洁</label>
+                            <label><input type="radio" name="q11" value="C"> C. 随性型乱但能找到</label>
+                            <label><input type="radio" name="q11" value="D"> D. 创作型杂乱是灵感</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q12 -->
+                <div class="question">
+                    <div class="question-number">Q12</div>
+                    <div class="question-content">
+                        <h4>睡眠兼容：对方比你晚睡3小时以上你的接受度？</h4>
+                        <div class="rating-scale">
+                            <input type="range" min="1" max="10" value="5" class="rating-slider">
+                            <div class="rating-labels">
+                                <span>1分</span>
+                                <span>10分</span>
+                            </div>
+                            <span class="rating-value">5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q13 -->
+                <div class="question">
+                    <div class="question-number">Q13</div>
+                    <div class="question-content">
+                        <h4>家务分配：家务如何分配最理想？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q13" value="A"> A. 严格平分列表执行</label>
+                            <label><input type="radio" name="q13" value="B"> B. 按擅长分工</label>
+                            <label><input type="radio" name="q13" value="C"> C. 外包解决</label>
+                            <label><input type="radio" name="q13" value="D"> D. 一人主导另一人辅助</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q14 -->
+                <div class="question">
+                    <div class="question-number">Q14</div>
+                    <div class="question-content">
+                        <h4>饮食系统：你的饮食底线是？（最多选3项）</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="q14" value="A" class="multi-select" data-max="3"> □ 必须一起吃三餐</label>
+                            <label><input type="checkbox" name="q14" value="B" class="multi-select" data-max="3"> □ 可接受不同口味</label>
+                            <label><input type="checkbox" name="q14" value="C" class="multi-select" data-max="3"> □ 素食/特殊饮食要求</label>
+                            <label><input type="checkbox" name="q14" value="D" class="multi-select" data-max="3"> □ 讨厌特定食物</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q15 -->
+                <div class="question">
+                    <div class="question-number">Q15</div>
+                    <div class="question-content">
+                        <h4>购物风格：你的购物风格是？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q15" value="A"> A. 研究型比价测评</label>
+                            <label><input type="radio" name="q15" value="B"> B. 直觉型喜欢就买</label>
+                            <label><input type="radio" name="q15" value="C"> C. 极简型非必要不买</label>
+                            <label><input type="radio" name="q15" value="D"> D. 收藏型为爱好可高消费</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q16 -->
+                <div class="question">
+                    <div class="question-number">Q16</div>
+                    <div class="question-content">
+                        <h4>信息处理：你的社交媒体使用习惯？（最多选2项）</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="q16" value="A" class="multi-select" data-max="2"> □ 高频分享记录生活</label>
+                            <label><input type="checkbox" name="q16" value="B" class="multi-select" data-max="2"> □ 低调潜水只看不发</label>
+                            <label><input type="checkbox" name="q16" value="C" class="multi-select" data-max="2"> □ 基本不用</label>
+                            <label><input type="checkbox" name="q16" value="D" class="multi-select" data-max="2"> □ 特定平台重度用户</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q17 -->
+                <div class="question">
+                    <div class="question-number">Q17</div>
+                    <div class="question-content">
+                        <h4>电子产品容忍度：对方每天玩游戏/刷手机3小时以上你的接受度？</h4>
+                        <div class="rating-scale">
+                            <input type="range" min="1" max="10" value="5" class="rating-slider">
+                            <div class="rating-labels">
+                                <span>1分</span>
+                                <span>10分</span>
+                            </div>
+                            <span class="rating-value">5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q18 -->
+                <div class="question">
+                    <div class="question-number">Q18</div>
+                    <div class="question-content">
+                        <h4>洗漱习惯：请按你的介意程度排序：</h4>
+                        <div class="sortable-list" id="q18-list">
+                            <div class="sortable-item" draggable="true">洗澡频率每日/隔日</div>
+                            <div class="sortable-item" draggable="true">马桶盖是否放下</div>
+                            <div class="sortable-item" draggable="true">洗漱台整洁度</div>
+                            <div class="sortable-item" draggable="true">脏衣堆放时间</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q19 -->
+                <div class="question">
+                    <div class="question-number">Q19</div>
+                    <div class="question-content">
+                        <h4>温度偏好：空调温度设定冲突时你希望？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q19" value="A"> A. 按我的偏好</label>
+                            <label><input type="radio" name="q19" value="B"> B. 折中处理</label>
+                            <label><input type="radio" name="q19" value="C"> C. 轮流决定</label>
+                            <label><input type="radio" name="q19" value="D"> D. 分房睡/用风扇</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q20 -->
+                <div class="question">
+                    <div class="question-number">Q20</div>
+                    <div class="question-content">
+                        <h4>早起习惯：早晨醒来第一件事？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q20" value="A"> A. 看手机消息</label>
+                            <label><input type="radio" name="q20" value="B"> B. 亲热/拥抱</label>
+                            <label><input type="radio" name="q20" value="C"> C. 运动/冥想</label>
+                            <label><input type="radio" name="q20" value="D"> D. 各自安静</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q21 -->
+                <div class="question">
+                    <div class="question-number">Q21</div>
+                    <div class="question-content">
+                        <h4>财务敏感：朋友聚会消费远高于预期你希望？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q21" value="A"> A. AA制严格平分</label>
+                            <label><input type="radio" name="q21" value="B"> B. 这次我请下次你请</label>
+                            <label><input type="radio" name="q21" value="C"> C. 建立共同社交基金</label>
+                            <label><input type="radio" name="q21" value="D"> D. 看谁提议谁付</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q22 -->
+                <div class="question">
+                    <div class="question-number">Q22</div>
+                    <div class="question-content">
+                        <h4>整理癖好：你有以下哪些整理习惯？</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="q22" value="A"> □ 衣柜按颜色排列</label>
+                            <label><input type="checkbox" name="q22" value="B"> □ 冰箱食物先进先出</label>
+                            <label><input type="checkbox" name="q22" value="C"> □ 必须清理未读红点</label>
+                            <label><input type="checkbox" name="q22" value="D"> □ 遥控器对齐摆放</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第三部分：磁场共振层 -->
+            <div class="test-part">
+                <h3 class="part-title">第三部分：磁场共振层</h3>
+                
+                <!-- Q23 -->
+                <div class="question">
+                    <div class="question-number">Q23</div>
+                    <div class="question-content">
+                        <h4>爱的语言：你最能感受到被爱的方式是按重要性排序：</h4>
+                        <div class="sortable-list" id="q23-list">
+                            <div class="sortable-item" draggable="true">肯定言语赞美表达爱</div>
+                            <div class="sortable-item" draggable="true">精心时刻专注陪伴</div>
+                            <div class="sortable-item" draggable="true">接受礼物实物惊喜</div>
+                            <div class="sortable-item" draggable="true">服务行动帮忙做事</div>
+                            <div class="sortable-item" draggable="true">身体接触拥抱亲吻</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q24 -->
+                <div class="question">
+                    <div class="question-number">Q24</div>
+                    <div class="question-content">
+                        <h4>联系频率：理想的日常联系频率？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q24" value="A"> A. 高频随时分享及时回复</label>
+                            <label><input type="radio" name="q24" value="B"> B. 规律早晚问候有事联系</label>
+                            <label><input type="radio" name="q24" value="C"> C. 独立各自忙碌约时相聚</label>
+                            <label><input type="radio" name="q24" value="D"> D. 看心情</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q25 -->
+                <div class="question">
+                    <div class="question-number">Q25</div>
+                    <div class="question-content">
+                        <h4>冲突处理：争执时你通常？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q25" value="A"> A. 需要冷静暂时回避</label>
+                            <label><input type="radio" name="q25" value="B"> B. 立刻沟通说清楚</label>
+                            <label><input type="radio" name="q25" value="C"> C. 容易情绪激动</label>
+                            <label><input type="radio" name="q25" value="D"> D. 倾向于讨好妥协</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q26 -->
+                <div class="question">
+                    <div class="question-number">Q26</div>
+                    <div class="question-content">
+                        <h4>道歉接受：对方犯错后只是口头道歉没有行动你的接受度？</h4>
+                        <div class="rating-scale">
+                            <input type="range" min="1" max="10" value="5" class="rating-slider">
+                            <div class="rating-labels">
+                                <span>1分</span>
+                                <span>10分</span>
+                            </div>
+                            <span class="rating-value">5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q27 -->
+                <div class="question">
+                    <div class="question-number">Q27</div>
+                    <div class="question-content">
+                        <h4>压力支持：你压力大时最需要？（最多选2项）</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="q27" value="A" class="multi-select" data-max="2"> □ 实际解决方案</label>
+                            <label><input type="checkbox" name="q27" value="B" class="multi-select" data-max="2"> □ 情感倾听安慰</label>
+                            <label><input type="checkbox" name="q27" value="C" class="multi-select" data-max="2"> □ 独立空间处理</label>
+                            <label><input type="checkbox" name="q27" value="D" class="multi-select" data-max="2"> □ 肢体接触陪伴</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q28 -->
+                <div class="question">
+                    <div class="question-number">Q28</div>
+                    <div class="question-content">
+                        <h4>独处需求：你每周需要的独处时间是？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q28" value="A"> A. 几乎不需要喜欢相伴</label>
+                            <label><input type="radio" name="q28" value="B"> B. 少量<5小时</label>
+                            <label><input type="radio" name="q28" value="C"> C. 中等5-15小时</label>
+                            <label><input type="radio" name="q28" value="D"> D. 大量>15小时</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q29 -->
+                <div class="question">
+                    <div class="question-number">Q29</div>
+                    <div class="question-content">
+                        <h4>情感表达：对方很少说"我爱你"但行动体贴你会？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q29" value="A"> A. 主动要求口头表达</label>
+                            <label><input type="radio" name="q29" value="B"> B. 接受行动表达</label>
+                            <label><input type="radio" name="q29" value="C"> C. 感到不安怀疑感情</label>
+                            <label><input type="radio" name="q29" value="D"> D. 完全不在意</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q30 -->
+                <div class="question">
+                    <div class="question-number">Q30</div>
+                    <div class="question-content">
+                        <h4>纪念日态度：对纪念日/节日庆祝你的态度？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q30" value="A"> A. 必须认真准备</label>
+                            <label><input type="radio" name="q30" value="B"> B. 简单表示即可</label>
+                            <label><input type="radio" name="q30" value="C"> C. 可商量着来</label>
+                            <label><input type="radio" name="q30" value="D"> D. 讨厌形式主义</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q31 -->
+                <div class="question">
+                    <div class="question-number">Q31</div>
+                    <div class="question-content">
+                        <h4>社交兼容：对方喜欢频繁朋友聚会每周>2次你的接受度？</h4>
+                        <div class="rating-scale">
+                            <input type="range" min="1" max="10" value="5" class="rating-slider">
+                            <div class="rating-labels">
+                                <span>1分</span>
+                                <span>10分</span>
+                            </div>
+                            <span class="rating-value">5</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q32 -->
+                <div class="question">
+                    <div class="question-number">Q32</div>
+                    <div class="question-content">
+                        <h4>情感安全感：什么最让你在关系中感到安全排序：</h4>
+                        <div class="sortable-list" id="q32-list">
+                            <div class="sortable-item" draggable="true">高频沟通联系</div>
+                            <div class="sortable-item" draggable="true">未来规划一致</div>
+                            <div class="sortable-item" draggable="true">经济透明稳定</div>
+                            <div class="sortable-item" draggable="true">冲突能很好解决</div>
+                            <div class="sortable-item" draggable="true">有共同社交圈</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 第四部分：光谱共鸣层 -->
+            <div class="test-part">
+                <h3 class="part-title">第四部分：光谱共鸣层</h3>
+                
+                <!-- Q33 -->
+                <div class="question">
+                    <div class="question-number">Q33</div>
+                    <div class="question-content">
+                        <h4>核心价值观：对你最重要的生命价值是排序：</h4>
+                        <div class="sortable-list" id="q33-list">
+                            <div class="sortable-item" draggable="true">自由自主决策</div>
+                            <div class="sortable-item" draggable="true">安全稳定保障</div>
+                            <div class="sortable-item" draggable="true">成就社会认可</div>
+                            <div class="sortable-item" draggable="true">连接深度关系</div>
+                            <div class="sortable-item" draggable="true">成长自我实现</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q34 -->
+                <div class="question">
+                    <div class="question-number">Q34</div>
+                    <div class="question-content">
+                        <h4>人生意义：你的人生意义主要来自？（最多选2项）</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="q34" value="A" class="multi-select" data-max="2"> □ 职业成功</label>
+                            <label><input type="checkbox" name="q34" value="B" class="multi-select" data-max="2"> □ 亲密关系</label>
+                            <label><input type="checkbox" name="q34" value="C" class="multi-select" data-max="2"> □ 学习成长</label>
+                            <label><input type="checkbox" name="q34" value="D" class="multi-select" data-max="2"> □ 丰富体验</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q35 -->
+                <div class="question">
+                    <div class="question-number">Q35</div>
+                    <div class="question-content">
+                        <h4>决策风格：重要决策时你更倾向于？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q35" value="A"> A. 理性分析利弊</label>
+                            <label><input type="radio" name="q35" value="B"> B. 听从内心感受</label>
+                            <label><input type="radio" name="q35" value="C"> C. 咨询信任的人</label>
+                            <label><input type="radio" name="q35" value="D"> D. 相信第一直觉</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q36 -->
+                <div class="question">
+                    <div class="question-number">Q36</div>
+                    <div class="question-content">
+                        <h4>幽默兼容：你能接受的幽默类型？</h4>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="q36" value="A"> □ 冷笑话/谐音梗</label>
+                            <label><input type="checkbox" name="q36" value="B"> □ 高级黑/讽刺</label>
+                            <label><input type="checkbox" name="q36" value="C"> □ 屎尿屁笑话</label>
+                            <label><input type="checkbox" name="q36" value="D"> □ 无伤大雅的互黑</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q37 -->
+                <div class="question">
+                    <div class="question-number">Q37</div>
+                    <div class="question-content">
+                        <h4>艺术偏好：请为以下艺术形式的喜爱程度打分：</h4>
+                        <div class="slider-group">
+                            <div class="slider-item">
+                                <label>古典音乐/严肃文学</label>
+                                <input type="range" min="0" max="100" value="50" class="slider">
+                                <span class="slider-value">50</span>
+                            </div>
+                            <div class="slider-item">
+                                <label>流行文化/商业片</label>
+                                <input type="range" min="0" max="100" value="50" class="slider">
+                                <span class="slider-value">50</span>
+                            </div>
+                            <div class="slider-item">
+                                <label>独立艺术/小众文化</label>
+                                <input type="range" min="0" max="100" value="50" class="slider">
+                                <span class="slider-value">50</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q38 -->
+                <div class="question">
+                    <div class="question-number">Q38</div>
+                    <div class="question-content">
+                        <h4>时间哲学：你的时间观更接近？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q38" value="A"> A. 未来导向规划储蓄</label>
+                            <label><input type="radio" name="q38" value="B"> B. 现在导向享受当下</label>
+                            <label><input type="radio" name="q38" value="C"> C. 过去导向重视传统</label>
+                            <label><input type="radio" name="q38" value="D"> D. 混合型</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q39 -->
+                <div class="question">
+                    <div class="question-number">Q39</div>
+                    <div class="question-content">
+                        <h4>学习模式：学到有趣的知识你通常？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q39" value="A"> A. 立刻分享给伴侣</label>
+                            <label><input type="radio" name="q39" value="B"> B. 记下晚上分享</label>
+                            <label><input type="radio" name="q39" value="C"> C. 自己消化吸收</label>
+                            <label><input type="radio" name="q39" value="D"> D. 看心情分享</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q40 -->
+                <div class="question">
+                    <div class="question-number">Q40</div>
+                    <div class="question-content">
+                        <h4>孤独态度：你对孤独的态度是？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q40" value="A"> A. 享受独处需要空间</label>
+                            <label><input type="radio" name="q40" value="B"> B. 可独处但不喜欢</label>
+                            <label><input type="radio" name="q40" value="C"> C. 害怕孤独需要陪伴</label>
+                            <label><input type="radio" name="q40" value="D"> D. 没想过这个问题</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q41 -->
+                <div class="question">
+                    <div class="question-number">Q41</div>
+                    <div class="question-content">
+                        <h4>思维偏好：你更倾向于？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q41" value="A"> A. 逻辑分析</label>
+                            <label><input type="radio" name="q41" value="B"> B. 直觉感受</label>
+                            <label><input type="radio" name="q41" value="C"> C. 经验判断</label>
+                            <label><input type="radio" name="q41" value="D"> D. 混合思维</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q42 -->
+                <div class="question">
+                    <div class="question-number">Q42</div>
+                    <div class="question-content">
+                        <h4>压力反应：面对压力你通常？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q42" value="A"> A. 冷静分析解决</label>
+                            <label><input type="radio" name="q42" value="B"> B. 寻求支持</label>
+                            <label><input type="radio" name="q42" value="C"> C. 情绪释放</label>
+                            <label><input type="radio" name="q42" value="D"> D. 逃避拖延</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q43 -->
+                <div class="question">
+                    <div class="question-number">Q43</div>
+                    <div class="question-content">
+                        <h4>社交能量：你的社交能量水平？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q43" value="A"> A. 高能量喜欢社交</label>
+                            <label><input type="radio" name="q43" value="B"> B. 中等社交适可而止</label>
+                            <label><input type="radio" name="q43" value="C"> C. 低能量需要大量独处</label>
+                            <label><input type="radio" name="q43" value="D"> D. 视情况而定</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q44 -->
+                <div class="question">
+                    <div class="question-number">Q44</div>
+                    <div class="question-content">
+                        <h4>价值观兼容性：你认为价值观差异多大可以接受？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q44" value="A"> A. 必须完全一致</label>
+                            <label><input type="radio" name="q44" value="B"> B. 核心一致即可</label>
+                            <label><input type="radio" name="q44" value="C"> C. 差异可以互补</label>
+                            <label><input type="radio" name="q44" value="D"> D. 无所谓</label>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Q45 -->
+                <div class="question">
+                    <div class="question-number">Q45</div>
+                    <div class="question-content">
+                        <h4>人生目标：你的人生目标更倾向于？</h4>
+                        <div class="options">
+                            <label><input type="radio" name="q45" value="A"> A. 事业成功</label>
+                            <label><input type="radio" name="q45" value="B"> B. 家庭幸福</label>
+                            <label><input type="radio" name="q45" value="C"> C. 个人成长</label>
+                            <label><input type="radio" name="q45" value="D"> D. 贡献社会</label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 提交按钮 -->
+            <div class="submit-section">
+                <button class="submit-button" onclick="submitTest()">提交测试</button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 关于我们 -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">关于Nyxara</h2>
+            <div class="about-content">
+                <p>Nyxara是一个专注于宇宙科技与灵魂探索的品牌，我们致力于通过先进的技术和深邃的宇宙视角，帮助人们找到自己的共生行星。</p>
+                <p>我们的灵魂星球探测仪结合了现代科技与宇宙哲学，为用户提供独特的探索体验。</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <span class="brand-name">Nyxara</span>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">首页</a>
+                    <a href="#test">测试卷</a>
+                    <a href="#about">关于</a>
+                    <a href="index.html">电脑端</a>
+                </div>
+                <div class="footer-copyright">
+                    <p>&copy; 2026 Nyxara. 保留所有权利。</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    
+    <script src="mobile.js"></script>
+</body>
+</html>
